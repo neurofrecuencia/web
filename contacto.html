@@ -60,28 +60,18 @@
             <label for="mensaje" class="block text-sm font-semibold mb-2">Mensaje</label>
             <textarea id="mensaje" name="mensaje" rows="6" required class="w-full rounded-xl border border-blue-900/15 bg-[#FBF3E8] px-4 py-3 focus:border-[#0044FF] focus:ring-2 focus:ring-blue-200" placeholder="Escribe aquí tu mensaje..."></textarea>
           </div>
-          <div class="rounded-2xl bg-[#F2ECFF] p-4 text-xs leading-relaxed text-[#202124]" role="note" aria-labelledby="info-basica">
-            <p id="info-basica" class="font-heading font-bold mb-2">Información básica sobre protección de datos</p>
-            <dl class="legal-dl">
-              <div><dt>Responsable</dt><dd>Edith Reyes · Neurofrecuencia</dd></div>
-              <div><dt>Finalidad</dt><dd>Atender y responder tu consulta.</dd></div>
-              <div><dt>Legitimación</dt><dd>Tu consentimiento y tu petición de información.</dd></div>
-              <div><dt>Destinatarios</dt><dd>No se ceden a terceros, salvo obligación legal. Intervienen nuestros proveedores de correo y alojamiento.</dd></div>
-              <div><dt>Derechos</dt><dd>Acceso, rectificación, supresión, oposición, limitación y portabilidad, en info@neurofrecuencia.es.</dd></div>
-              <div><dt>Más información</dt><dd><a href="privacidad.html" target="_blank" rel="noopener" class="underline text-[#0044FF]">Política de privacidad</a></dd></div>
-            </dl>
-          </div>
+          <p class="text-xs leading-relaxed text-[#68636F] -mt-2">
+            Responsable: Edith Reyes. Tus datos se utilizarán para responder a tu consulta.
+            Puedes consultar cómo se gestionan y cómo ejercer tus derechos en la
+            <a href="privacidad.html" target="_blank" rel="noopener" class="underline text-[#0044FF]">Política de privacidad</a>.
+          </p>
 
           <fieldset class="consent-box">
-            <legend class="font-heading text-sm font-bold px-2">Aceptaciones</legend>
+            <legend class="font-heading text-sm font-bold px-2">Antes de enviar</legend>
             <label class="consent"><input type="checkbox" id="acepto-terminos" name="acepto-terminos" required>
               <span>He leído y acepto los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a>.</span></label>
-            <label class="consent"><input type="checkbox" id="acepto-privacidad" name="acepto-privacidad" required>
-              <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> y el tratamiento de mis datos para atender mi consulta.</span></label>
             <label class="consent"><input type="checkbox" id="acepto-salud" name="acepto-salud">
-              <span><em>Opcional.</em> Si en mi mensaje incluyo información sobre mi salud o mi neurodivergencia, consiento expresamente que se trate para responder a mi consulta (<a href="privacidad.html#salud" target="_blank" rel="noopener">más información</a>).</span></label>
-            <label class="consent consent-all"><input type="checkbox" id="acepto-todo" aria-controls="acepto-terminos acepto-privacidad acepto-salud">
-              <span><strong>Acepto todo lo anterior.</strong></span></label>
+              <span><em>Opcional.</em> Si incluyo en el mensaje información sobre mi salud o neurodivergencia, autorizo expresamente su uso para responder a esta consulta (<a href="privacidad.html#salud" target="_blank" rel="noopener">detalles</a>).</span></label>
           </fieldset>
 
           <button type="submit" class="cta-button touch-target w-full rounded-xl px-6 py-3 text-white font-heading text-sm font-bold">Preparar mensaje</button>
@@ -109,14 +99,9 @@
 
   <script>
     (function () {
-      var CONSENT_VERSION = '2026-11-27';
-      var ids = ['acepto-terminos', 'acepto-privacidad', 'acepto-salud'];
-      var todo = document.getElementById('acepto-todo');
+      var CONSENT_VERSION = '2026-11-30';
+      var ids = ['acepto-terminos', 'acepto-salud'];
       function el(id) { return document.getElementById(id); }
-      todo.addEventListener('change', function () { ids.forEach(function (id) { el(id).checked = todo.checked; }); });
-      ids.forEach(function (id) {
-        el(id).addEventListener('change', function () { todo.checked = ids.every(function (i) { return el(i).checked; }); });
-      });
       document.getElementById('contact-form').addEventListener('submit', function (event) {
         event.preventDefault();
         var nombre = el('nombre').value.trim();
@@ -124,9 +109,8 @@
         var motivo = el('motivo').value;
         var mensaje = el('mensaje').value.trim();
         var si = function (c) { return c ? 'Sí' : 'No'; };
-        var registro = '\n\n---\nAceptaciones registradas el ' + new Date().toISOString() + ' (versión de los textos ' + CONSENT_VERSION + '):' +
+        var registro = '\n\n---\nDeclaración marcada el ' + new Date().toISOString() + ' (versión ' + CONSENT_VERSION + '):' +
           '\n- Términos y condiciones: ' + si(el('acepto-terminos').checked) +
-          '\n- Política de privacidad: ' + si(el('acepto-privacidad').checked) +
           '\n- Consentimiento expreso para datos de salud (opcional): ' + si(el('acepto-salud').checked);
         var subject = encodeURIComponent('Contacto Neurofrecuencia - ' + motivo);
         var body = encodeURIComponent('Nombre: ' + nombre + '\nCorreo: ' + email + '\nMotivo: ' + motivo + '\n\nMensaje:\n' + mensaje + registro);
